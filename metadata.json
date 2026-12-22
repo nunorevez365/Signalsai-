@@ -1,0 +1,6 @@
+{
+  "name": "SignalsAI — Terminal de Sinais cTrader",
+  "description": "Aplicação mobile-first PWA de análise quantitativa multi-timeframe e alertas manuais para cTrader Open API, com gestão de risco e proteção diária para contas em EUR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

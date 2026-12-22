@@ -1,0 +1,58 @@
+name: Compilar APK Android Nativo (SignalsAI)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar Java 21 (Gradle Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Instalar dependências web e Capacitor Android
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Compilar bundle web SignalsAI
+        run: npm run build
+
+      - name: Inicializar projeto nativo Android e aplicar ícone SignalsAI
+        run: |
+          npx cap add android
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-mdpi
+          cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+          npx cap sync android
+
+      - name: Compilar APK nativo Android (assembleDebug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar APK pronto a instalar no telemóvel
+        uses: actions/upload-artifact@v4
+        with:
+          name: SignalsAI-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

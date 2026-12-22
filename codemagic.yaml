@@ -1,0 +1,51 @@
+workflows:
+  signalsai-android-apk:
+    name: SignalsAI Android APK (Gratuito)
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      node: 22.14.0
+      java: 21
+    scripts:
+      - name: Instalar dependências do projeto e Capacitor Android
+        script: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+      - name: Verificar configuração Firebase (sem necessidade de google-services.json)
+        script: |
+          if [ ! -f "firebase-applet-config.json" ]; then
+            if [ -n "${FIREBASE_APPLET_CONFIG_JSON:-}" ]; then
+              echo "$FIREBASE_APPLET_CONFIG_JSON" > firebase-applet-config.json
+              echo "firebase-applet-config.json criado a partir de variável Codemagic."
+            else
+              echo "ERRO: firebase-applet-config.json em falta. Inclui o ficheiro num repositório GitHub privado OU define FIREBASE_APPLET_CONFIG_JSON nas Environment Variables do Codemagic."
+              exit 1
+            fi
+          fi
+      - name: Compilar aplicação web SignalsAI (Vite)
+        script: |
+          npm run build
+      - name: Preparar projeto Android nativo e aplicar ícone SignalsAI
+        script: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi \
+                   android/app/src/main/res/mipmap-xxhdpi \
+                   android/app/src/main/res/mipmap-xhdpi \
+                   android/app/src/main/res/mipmap-hdpi \
+                   android/app/src/main/res/mipmap-mdpi
+          cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp public/pwa-512x512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+          npx cap sync android
+      - name: Compilar APK nativo Android (Debug pronto a instalar)
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk

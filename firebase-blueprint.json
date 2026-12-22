@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registo fidedigno de UIDs de administradores autorizados na aplicação SignalsAI.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil de utilizador (Admin ou Cliente) com estado de aprovação gerido pelo Admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "client"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "suspended"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserTradingConfig": {
+      "title": "UserTradingConfig",
+      "description": "Configuração privada cTrader Open API, parâmetros de estratégia e proteção diária isolados por utilizador.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["simulator", "demo", "live"]
+        },
+        "ctraderClientId": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ctraderClientSecret": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ctraderAccessToken": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "ctraderRefreshToken": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "preferredAccountId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "useServerRefreshProxy": {
+          "type": "boolean"
+        },
+        "momentumMode": {
+          "type": "string",
+          "enum": ["RSI_MACD", "FISHER"]
+        },
+        "minConfluenceScore": {
+          "type": "number"
+        },
+        "maxSpreadToSlPct": {
+          "type": "number"
+        },
+        "maxStretchAtr": {
+          "type": "number"
+        },
+        "minRiskReward": {
+          "type": "number"
+        },
+        "enforceSessionFilter": {
+          "type": "boolean"
+        },
+        "aiExplanationEnabled": {
+          "type": "boolean"
+        },
+        "accountBalanceEur": {
+          "type": "number"
+        },
+        "leverage": {
+          "type": "number"
+        },
+        "riskPerTradePct": {
+          "type": "number"
+        },
+        "dailyTargetEur": {
+          "type": "number"
+        },
+        "dailyStopLossEur": {
+          "type": "number"
+        },
+        "maxDailySignals": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "mode",
+        "ctraderClientId",
+        "ctraderClientSecret",
+        "ctraderAccessToken",
+        "ctraderRefreshToken",
+        "preferredAccountId",
+        "useServerRefreshProxy",
+        "momentumMode",
+        "minConfluenceScore",
+        "maxSpreadToSlPct",
+        "maxStretchAtr",
+        "minRiskReward",
+        "enforceSessionFilter",
+        "aiExplanationEnabled",
+        "accountBalanceEur",
+        "leverage",
+        "riskPerTradePct",
+        "dailyTargetEur",
+        "dailyStopLossEur",
+        "maxDailySignals",
+        "updatedAt"
+      ]
+    },
+    "TradeLogEntry": {
+      "title": "TradeLogEntry",
+      "description": "Registo de operação no diário individual do utilizador para controlo da proteção diária.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateLisbon": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "symbol": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["BUY", "SELL"]
+        },
+        "lot": {
+          "type": "number"
+        },
+        "entryPrice": {
+          "type": "number"
+        },
+        "exitPrice": {
+          "type": "number"
+        },
+        "pnlEur": {
+          "type": "number"
+        },
+        "pips": {
+          "type": "number"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["WIN", "LOSS", "BREAKEVEN"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateLisbon",
+        "symbol",
+        "direction",
+        "lot",
+        "entryPrice",
+        "pnlEur",
+        "pips",
+        "outcome",
+        "notes",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Lista fidedigna de administradores (ex.: UID da conta nuno.revez@gmail.com)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfis de utilizadores com estado de aprovação (pending/approved/suspended) e papel (admin/client)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserTradingConfig" },
+      "description": "Configuração privada cTrader e estratégia estritamente isolada para o próprio utilizador."
+    },
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": { "$ref": "#/entities/TradeLogEntry" },
+      "description": "Diário de operações individual do utilizador."
+    }
+  }
+}
