@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -56,6 +56,12 @@ export const SignalDetailModal: React.FC<SignalDetailModalProps> = ({
   const [confirmStep, setConfirmStep] = useState(false);
   const [sending, setSending] = useState(false);
   const [execResult, setExecResult] = useState<OrderExecutionResult | null>(null);
+
+  useEffect(() => {
+    setSelectedLot(signal.risk.suggestedLot);
+    setConfirmStep(false);
+    setExecResult(null);
+  }, [signal.symbol, signal.risk.suggestedLot]);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);

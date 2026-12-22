@@ -21,9 +21,12 @@ export function calculateRiskPlan(
   const pipValuePerFullLotEur = spec.pipValuePerMicroLotEur * 100;
   const rawLots = riskBudgetEur / (safeSlPips * pipValuePerFullLotEur);
 
-  // Round down to valid lotStep, respecting minLot
-  const steppedLots = Math.floor(rawLots / spec.lotStep) * spec.lotStep;
-  const minLotEnforced = steppedLots < spec.minLot;
+  // Micro-contas (<= 50 €, como banca de 10 €) iniciam sempre no lote mínimo (0.01) por defeito
+  const isMicroAccount = balance <= 50;
+  const steppedLots = isMicroAccount
+    ? spec.minLot
+    : Math.floor(rawLots / spec.lotStep) * spec.lotStep;
+  const minLotEnforced = isMicroAccount || steppedLots < spec.minLot;
   const suggestedLot = Number(Math.max(spec.minLot, steppedLots).toFixed(2));
 
   const pipValueAtSuggestedLot = suggestedLot * pipValuePerFullLotEur;
