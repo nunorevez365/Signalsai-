@@ -206,13 +206,13 @@ export const AdminPanelView: React.FC<AdminPanelViewProps> = ({ currentUser }) =
           <div className="flex items-center gap-2 text-xs text-emerald-300">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>
-              A tua conta Admin já tem senha configurada! Podes entrar com <strong>{currentUser.email}</strong> + senha no APK Android e a tua configuração cTrader é carregada automaticamente da nuvem.
+              A tua conta de Administrador já tem senha configurada. Podes entrar com <strong>{currentUser.email}</strong> e a tua senha em qualquer dispositivo, com a configuração cTrader sincronizada automaticamente.
             </span>
           </div>
         ) : (
           <form onSubmit={handleLinkPassword} className="space-y-2.5">
             <p className="text-xs text-slate-300 leading-relaxed">
-              Entraste com Google. Define abaixo uma senha para a tua conta <strong>{currentUser.email}</strong> para poderes iniciar sessão com Email + Senha no APK Android (Codemagic) mantendo sempre o papel de Admin e os teus dados cTrader sincronizados.
+              Define uma senha para a tua conta <strong>{currentUser.email}</strong> para poderes iniciar sessão com Email e Senha em qualquer dispositivo móvel ou computador, mantendo o acesso de Administrador e a tua configuração sincronizada.
             </p>
             <div className="flex flex-col sm:flex-row gap-2">
               <input

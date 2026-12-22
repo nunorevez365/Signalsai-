@@ -355,38 +355,99 @@ export const SignalDetailModal: React.FC<SignalDetailModalProps> = ({
               </div>
             </div>
 
-            {/* Live Risk & Price Levels */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-slate-800/80 font-mono tabular-nums text-xs">
-              <div>
-                <div className="font-sans text-[11px] text-slate-500">Entrada Mercado</div>
-                <div className="font-bold text-cyan-300">{signal.entryPrice.toFixed(digits)}</div>
-              </div>
-              <div>
-                <div className="font-sans text-[11px] text-slate-500">
-                  Stop Loss ({signal.risk.stopLossPips}p)
-                </div>
-                <div className="font-bold text-rose-400">
-                  {signal.stopLoss.toFixed(digits)} (-€{dynamicRisk.riskEur.toFixed(2)})
-                </div>
-              </div>
-              <div>
-                <div className="font-sans text-[11px] text-slate-500">
-                  Take Profit ({chosenTpPips}p)
-                </div>
-                <div className="font-bold text-emerald-400">
-                  {chosenTpPrice.toFixed(digits)} (+€{dynamicRisk.rewardEur.toFixed(2)})
-                </div>
-              </div>
-              <div>
-                <div className="font-sans text-[11px] text-slate-500">
-                  Margem (1:{signal.risk.leverage})
-                </div>
-                <div
-                  className={`font-bold ${
-                    dynamicRisk.marginOk ? 'text-slate-100' : 'text-rose-400'
-                  }`}
+            {/* Live Risk & Price Levels (1-tap copy for manual cTrader entry) */}
+            <div className="pt-3 border-t border-slate-800/80 space-y-2">
+              <div className="flex items-center justify-between text-[11px] text-slate-400">
+                <span>Toca num valor para copiar direto para a app cTrader</span>
+                <button
+                  type="button"
+                  onClick={() => void copyText('LOT', selectedLot.toFixed(2))}
+                  className="font-mono text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1"
                 >
-                  €{dynamicRisk.marginEur.toFixed(2)}
+                  {copiedKey === 'LOT' ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-400">Lote copiado</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Lote {selectedLot.toFixed(2)}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums text-xs">
+                <button
+                  type="button"
+                  onClick={() => void copyText('ENTRY', signal.entryPrice.toFixed(digits))}
+                  className="text-left rounded-xl border border-slate-800 bg-[#0B0F17] px-2.5 py-2 hover:border-cyan-500/50 active:scale-[0.98] transition"
+                >
+                  <div className="font-sans text-[11px] text-slate-500 flex items-center justify-between gap-1">
+                    <span>Entrada</span>
+                    {copiedKey === 'ENTRY' ? (
+                      <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                    ) : (
+                      <Copy className="w-3 h-3 text-slate-500 shrink-0" />
+                    )}
+                  </div>
+                  <div className="font-bold text-cyan-300 mt-0.5">
+                    {copiedKey === 'ENTRY' ? 'Copiado!' : signal.entryPrice.toFixed(digits)}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void copyText('SL', signal.stopLoss.toFixed(digits))}
+                  className="text-left rounded-xl border border-slate-800 bg-[#0B0F17] px-2.5 py-2 hover:border-rose-500/50 active:scale-[0.98] transition"
+                >
+                  <div className="font-sans text-[11px] text-slate-500 flex items-center justify-between gap-1">
+                    <span>SL ({signal.risk.stopLossPips}p)</span>
+                    {copiedKey === 'SL' ? (
+                      <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                    ) : (
+                      <Copy className="w-3 h-3 text-slate-500 shrink-0" />
+                    )}
+                  </div>
+                  <div className="font-bold text-rose-400 mt-0.5 truncate">
+                    {copiedKey === 'SL'
+                      ? 'Copiado!'
+                      : `${signal.stopLoss.toFixed(digits)} (-€${dynamicRisk.riskEur.toFixed(2)})`}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void copyText('TP', chosenTpPrice.toFixed(digits))}
+                  className="text-left rounded-xl border border-slate-800 bg-[#0B0F17] px-2.5 py-2 hover:border-emerald-500/50 active:scale-[0.98] transition"
+                >
+                  <div className="font-sans text-[11px] text-slate-500 flex items-center justify-between gap-1">
+                    <span>{selectedTp} ({chosenTpPips}p)</span>
+                    {copiedKey === 'TP' ? (
+                      <Check className="w-3 h-3 text-emerald-400 shrink-0" />
+                    ) : (
+                      <Copy className="w-3 h-3 text-slate-500 shrink-0" />
+                    )}
+                  </div>
+                  <div className="font-bold text-emerald-400 mt-0.5 truncate">
+                    {copiedKey === 'TP'
+                      ? 'Copiado!'
+                      : `${chosenTpPrice.toFixed(digits)} (+€${dynamicRisk.rewardEur.toFixed(2)})`}
+                  </div>
+                </button>
+
+                <div className="rounded-xl border border-slate-800/70 bg-[#0B0F17]/60 px-2.5 py-2">
+                  <div className="font-sans text-[11px] text-slate-500">
+                    Margem (1:{signal.risk.leverage})
+                  </div>
+                  <div
+                    className={`font-bold mt-0.5 ${
+                      dynamicRisk.marginOk ? 'text-slate-100' : 'text-rose-400'
+                    }`}
+                  >
+                    €{dynamicRisk.marginEur.toFixed(2)}
+                  </div>
                 </div>
               </div>
             </div>

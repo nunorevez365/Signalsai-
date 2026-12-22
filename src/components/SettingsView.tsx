@@ -365,7 +365,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           {needsLiveCredentials && (
             <div className="rounded-xl border border-amber-500/35 bg-amber-950/25 p-3 text-xs text-amber-200 leading-relaxed">
-              <strong>Falta preencher as credenciais para ligar à Conta {mode === 'live' ? 'Real' : 'Demo'}:</strong> cola o teu <strong>Client ID</strong>, <strong>Client Secret</strong> e <strong>Access Token</strong> (ou obtém o token abaixo via OAuth) e clica em <strong>Guardar na Minha Conta</strong>. Só precisas de fazer isto 1 vez — fica guardado apenas na tua conta Firebase privada e nunca vai para o GitHub.
+              <strong>Falta preencher as credenciais para ligar à Conta {mode === 'live' ? 'Real' : 'Demo'}:</strong> cola o teu <strong>Client ID</strong>, <strong>Client Secret</strong> e <strong>Access Token</strong> (ou obtém o token abaixo via OAuth) e clica em <strong>Guardar na Minha Conta</strong>. Só precisas de configurar uma vez — ficam guardadas de forma exclusiva na tua conta.
             </div>
           )}
 
@@ -411,10 +411,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           )}
 
-          {/* CORS & Refresh Token Notice */}
+          {/* Token Renewal */}
           <div className="rounded-xl border border-slate-800 bg-[#0B0F17]/80 p-3.5 space-y-2.5 text-xs text-slate-300">
             <p className="leading-relaxed">
-              <strong className="text-cyan-300">Refresh Token &amp; CORS:</strong> No browser preview usa o proxy local abaixo (ou cola um Access Token manual). No <strong>APK nativo Android</strong> (<span className="font-mono">CapacitorHttp</span> ativo), a renovação corre diretamente sem CORS.
+              <strong className="text-cyan-300">Renovação de Token:</strong> Quando o teu Access Token expirar, usa o Refresh Token para o renovar com um clique sem precisares de voltar a autorizar a conta.
             </p>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -430,7 +430,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   className="w-4 h-4 rounded accent-cyan-500"
                 />
                 <span className="text-xs text-slate-300">
-                  Usar proxy local no browser preview para renovar token
+                  Renovar via ligação segura no browser
                 </span>
               </label>
 
@@ -673,38 +673,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </section>
 
-      {/* 4. Native Android APK Compilation Pipeline (Codemagic.io + GitHub Actions) */}
-      <section className="rounded-2xl border border-slate-800/90 bg-[#121826] p-4 sm:p-5 space-y-3.5">
+      {/* 4. Mobile App & Account */}
+      <section className="rounded-2xl border border-slate-800/90 bg-[#121826] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-2">
           <Smartphone className="w-4 h-4 text-emerald-400" />
-          <h2 className="text-base font-bold text-slate-100">
-            Compilar APK Nativo Android (Codemagic.io Gratuito)
+          <h2 className="text-sm font-bold text-slate-100">
+            Aplicação SignalsAI
           </h2>
         </div>
-        <p className="text-xs text-slate-300 leading-relaxed">
-          O projeto usa o SDK Firebase Web dentro do Capacitor — por isso <strong>não precisas de nenhum ficheiro <span className="font-mono">google-services.json</span></strong>! Além disso, o teu Client Secret da cTrader nunca vai no código do GitHub (fica apenas no teu cofre Firebase privado).
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Adiciona o atalho ao ecrã inicial do telemóvel para acesso instantâneo em ecrã inteiro com sincronização privada na nuvem.
         </p>
-
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5 text-xs text-emerald-100 space-y-1.5">
-          <div className="font-semibold text-emerald-300">
-            Compilar grátis no Codemagic.io em 3 passos (sem problemas no GitHub):
-          </div>
-          <ol className="list-decimal list-inside space-y-1 text-emerald-100/90">
-            <li>Envia este projeto para um repositório <strong>privado</strong> no GitHub (se o GitHub bloquear <code>firebase-applet-config.json</code>, remove-o do repo e cola o conteúdo na variável <code>FIREBASE_APPLET_CONFIG_JSON</code> do Codemagic — o <code>codemagic.yaml</code> cria-o automaticamente na compilação).</li>
-            <li>No <strong>codemagic.io</strong>, liga o repositório GitHub e escolhe o workflow <strong>SignalsAI Android APK (Gratuito)</strong>.</li>
-            <li>Clica em <strong>Start new build</strong> e descarrega o ficheiro <code>app-debug.apk</code> para instalar no Android.</li>
-          </ol>
-        </div>
-
         <PWAInstallButton />
-
-        <div className="rounded-xl border border-slate-800 bg-[#0B0F17] p-3 text-[11px] font-mono text-slate-400 space-y-1">
-          <div className="text-slate-300 font-sans font-semibold mb-1">
-            Ou compilar APK localmente no PC:
-          </div>
-          <div>bash scripts/build-android.sh</div>
-          <div className="text-slate-500"># Saída: android/app/build/outputs/apk/debug/app-debug.apk</div>
-        </div>
       </section>
 
       {/* 5. Account & Session */}
