@@ -2,15 +2,15 @@ workflows:
   signalsai-android-apk:
     name: SignalsAI Android APK (Gratuito)
     max_build_duration: 30
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
-      node: 22.14.0
+      node: 22
       java: 21
     scripts:
       - name: Instalar dependências do projeto e Capacitor Android
         script: |
           npm install
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
       - name: Verificar configuração Firebase (sem necessidade de google-services.json)
         script: |
           if [ ! -f "firebase-applet-config.json" ]; then
@@ -42,6 +42,11 @@ workflows:
           cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
           cp public/pwa-192x192.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
           npx cap sync android
+          if [ -n "${ANDROID_SDK_ROOT:-}" ]; then
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          elif [ -n "${ANDROID_HOME:-}" ]; then
+            echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          fi
       - name: Compilar APK nativo Android (Debug pronto a instalar)
         script: |
           cd android
