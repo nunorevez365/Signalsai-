@@ -96,7 +96,7 @@ export function decodeProtoPrice(rawPrice: number, digits: number): number {
  * Ex.: Forex 0.01 lote = 1.000 unidades => 100.000 no protocolo ProtoOA.
  */
 export function encodeCTraderVolume(lots: number, spec: SymbolSpec): number {
-  return Math.max(100, Math.round(lots * spec.contractSize * 100));
+  return Math.max(1, Math.round(lots * spec.contractSize * 100));
 }
 
 /**
@@ -213,13 +213,13 @@ export const DEFAULT_SYMBOLS: SymbolSpec[] = [
     pipPosition: 0,
     pipSize: 1.0,
     contractSize: 1,
-    minLot: 0.1,
-    lotStep: 0.1,
+    minLot: 0.01,
+    lotStep: 0.01,
     maxSpreadPipsDefault: 2.5,
     basePrice: 26068.92,
     typicalSpreadPips: 0.8,
-    pipValuePerMicroLotEur: 0.1,
-    marginRequiredPerMicroLotAt30Eur: 130.0,
+    pipValuePerMicroLotEur: 0.01,
+    marginRequiredPerMicroLotAt30Eur: 8.69,
   },
   {
     symbol: 'US500',
@@ -230,13 +230,13 @@ export const DEFAULT_SYMBOLS: SymbolSpec[] = [
     pipPosition: 0,
     pipSize: 1.0,
     contractSize: 1,
-    minLot: 0.1,
-    lotStep: 0.1,
+    minLot: 0.01,
+    lotStep: 0.01,
     maxSpreadPipsDefault: 1.5,
     basePrice: 7333.72,
     typicalSpreadPips: 0.3,
-    pipValuePerMicroLotEur: 0.092,
-    marginRequiredPerMicroLotAt30Eur: 34.0,
+    pipValuePerMicroLotEur: 0.0092,
+    marginRequiredPerMicroLotAt30Eur: 2.25,
   },
   {
     symbol: 'US30',
@@ -247,13 +247,13 @@ export const DEFAULT_SYMBOLS: SymbolSpec[] = [
     pipPosition: 0,
     pipSize: 1.0,
     contractSize: 1,
-    minLot: 0.1,
-    lotStep: 0.1,
+    minLot: 0.01,
+    lotStep: 0.01,
     maxSpreadPipsDefault: 3.0,
     basePrice: 49911.57,
     typicalSpreadPips: 1.6,
-    pipValuePerMicroLotEur: 0.092,
-    marginRequiredPerMicroLotAt30Eur: 230.0,
+    pipValuePerMicroLotEur: 0.0092,
+    marginRequiredPerMicroLotAt30Eur: 15.3,
   },
   {
     symbol: 'NAS100',
@@ -264,13 +264,13 @@ export const DEFAULT_SYMBOLS: SymbolSpec[] = [
     pipPosition: 0,
     pipSize: 1.0,
     contractSize: 1,
-    minLot: 0.1,
-    lotStep: 0.1,
+    minLot: 0.01,
+    lotStep: 0.01,
     maxSpreadPipsDefault: 2.5,
     basePrice: 27842.5,
     typicalSpreadPips: 0.8,
-    pipValuePerMicroLotEur: 0.092,
-    marginRequiredPerMicroLotAt30Eur: 128.0,
+    pipValuePerMicroLotEur: 0.0092,
+    marginRequiredPerMicroLotAt30Eur: 8.55,
   },
 ];
 
